@@ -307,10 +307,17 @@ Automatic timeout handling is a production feature. For MVP, manual resolution:
 3. Check all 4 terminal windows for logs
 4. Verify Firestore console for data persistence
 
-## 🛠️ Tech Stack
+## 🔐 Setting Up Credentials
 
-- **Agent:** LiveKit (Python SDK) + Deepgram STT
-- **Backend:** FastAPI + Python
-- **UI:** Streamlit
-- **Database:** Google Cloud Firestore
-- **Server:** LiveKit Server (dev mode)
+**Important:** `firestore_db.json` is not included in this repository for security.
+
+To run this project, you need to:
+
+1. Create a Firebase/Firestore project at https://console.firebase.google.com/
+2. Generate a service account key
+3. Download the JSON file
+4. Save it as `firestore_db.json` in the project root
+5. Update `.env` file with the path:
+   ```
+   GOOGLE_APPLICATION_CREDENTIALS=./firestore_db.json
+   ```
